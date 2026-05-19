@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Android Device Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Android Device Manager</h1>
+      <p class="subtitle">Authorized Device Management Tool</p>
+    </header>
+
+    <div class="status-bar">
+      <div id="adb-status" class="status-item">
+        <span class="status-icon">⏳</span>
+        <span>Checking ADB...</span>
+      </div>
+    </div>
+
+    <main>
+      <section class="devices-section">
+        <h2>Connected Devices</h2>
+        <button id="refresh-btn" class="btn btn-primary">Refresh Devices</button>
+        <div id="devices-list" class="devices-list">
+          <p class="placeholder">No devices connected</p>
+        </div>
+      </section>
+
+      <section class="actions-section" id="actions-section" style="display: none;">
+        <h2>Device Actions</h2>
+        <div class="device-info" id="device-info"></div>
+        
+        <div class="action-grid">
+          <button class="btn btn-action" data-action="check-status">
+            Check Device Status
+          </button>
+          <button class="btn btn-warning" data-action="remove-lock">
+            Remove Screen Lock
+          </button>
+          <button class="btn btn-secondary" data-action="reboot-recovery">
+            Reboot to Recovery
+          </button>
+          <button class="btn btn-secondary" data-action="reboot-bootloader">
+            Reboot to Bootloader
+          </button>
+        </div>
+
+        <div class="custom-command">
+          <h3>Custom ADB Command</h3>
+          <input type="text" id="custom-cmd" placeholder="e.g., shell pm list packages">
+          <button id="execute-btn" class="btn btn-primary">Execute</button>
+        </div>
+      </section>
+
+      <section class="log-section">
+        <h2>Operation Log</h2>
+        <div id="log-output" class="log-output"></div>
+        <button id="clear-log" class="btn btn-small">Clear Log</button>
+      </section>
+    </main>
+
+    <footer>
+      <p class="legal-notice">
+        This tool is intended for authorized device management only.
+      </p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
